@@ -15,6 +15,14 @@ import store
 st.set_page_config(page_title="AI Interviewer")
 st.title("AI Interviewer")
 
+
+@st.cache_resource
+def ensure_jd_indexed() -> int:
+    return store.index_jds()
+
+
+ensure_jd_indexed()
+
 defaults = {
     "page": "Start",
     "start_stage": "name",
